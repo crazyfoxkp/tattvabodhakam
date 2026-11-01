@@ -1,13 +1,13 @@
 author: Flibbles
-core-version: >=5.1.14
-created: 20200425031407077
+core-version: ^5.2.1
+demo: http://flibbles.github.io/tw5-relink/
 dependents: 
-description: Relink - flexibility when relinking renamed tiddlers
-list: readme configuration
-modified: 20200808142343353
+description: Flexibility when relinking renamed tiddlers
+list: readme configuration license
+name: Relink
 plugin-type: plugin
 source: https://github.com/flibbles/tw5-relink
-tags: $:/giffmex/stroll
+stability: STABILITY_2_STABLE
 title: $:/plugins/flibbles/relink
 type: application/json
-version: 1.9.1
+version: 2.6.1
