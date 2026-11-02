@@ -1,6 +1,6 @@
 created: 20261101181822499
 creator: केशवकृपा
-modified: 20261101182310811
+modified: 20261102015855637
 modifier: केशवकृपा
 tags: 
 title: activity heatmap
@@ -9,42 +9,42 @@ title: activity heatmap
   <$action-setfield $tiddler="$:/state/heatmap!!year" text=<<now YYYY>> />
 </$reveal>
 
-<$let currentYear={{{ [{$:/state/heatmap!!year} ~[<now YYYY>]] }}}>
-
 <div style="max-width: 800px; margin: 0 auto; background: #0d1117; padding: 15px; border-radius: 8px; border: 1px solid #30363d; box-shadow: 0 4px 12px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 10px;">
     
-    <!-- ECharts Widget dynamically re-renders on year change -->
+    <!-- Header with Explicit Active Year Display reading directly from state -->
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 10px; color: #f0f6fc; font-weight: bold; font-size: 16px;">
+        <span>Activity Heatmap</span>
+        <span style="color: #58a6ff; font-size: 18px;"><$text text={{$:/state/heatmap!!year}}/></span>
+    </div>
+
+    <!-- ECharts Widget reading state directly -->
     <div style="width: 100%; height: 190px;">
         <$echarts 
             $tiddler="$:/plugins/Gk0Wk/echarts/addons/oflg/CalendarHeatmap.js" 
             $width="100%" 
             $height="100%" 
-            year=<<currentYear>> 
+            year={{$:/state/heatmap!!year}} 
         />
     </div>
 
-    <!-- Year Navigation Controls -->
+    <!-- Year Navigation Controls updating state directly -->
     <div style="display: flex; justify-content: center; align-items: center; font-size: 15px; color: #c9d1d9; padding-bottom: 5px;">
         <$button
             set="$:/state/heatmap!!year"
-            setTo={{{ [<currentYear>subtract[1]!match[-1]] }}}
+            setTo={{{ [{$:/state/heatmap!!year}subtract[1]!match[-1]] }}}
             class="tc-btn-invisible tc-tiddlylink"
             style="color: #58a6ff; padding: 4px 12px; cursor: pointer;"
         >
-            ◄
+            ◄ Prev Year
         </$button>
-        <span style="margin: 0 15px; font-weight: bold; color: #f0f6fc; font-size: 16px;">
-            <<currentYear>>
-        </span>
+        <span style="margin: 0 15px; color: #8b949e;">|</span>
         <$button
             set="$:/state/heatmap!!year"
-            setTo={{{ [<currentYear>add[1]!match[1]] }}}
+            setTo={{{ [{$:/state/heatmap!!year}add[1]!match[1]] }}}
             class="tc-btn-invisible tc-tiddlylink"
             style="color: #58a6ff; padding: 4px 12px; cursor: pointer;"
         >
-            ►
+            Next Year ►
         </$button>
     </div>
 </div>
-
-</$let>
