@@ -8,8 +8,7 @@ module-type: library
 "use strict";
 
 exports.onUpdate = function (echart, attr) {
-  // Read target year from widget attribute, fallback to state tiddler, then current year
-  var targetYear = (attr && attr.year) ? attr.year : ($tw.wiki.getTextReference("$:/state/heatmap!!year") || new Date().getFullYear());
+  var targetYear = (attr && attr.year) ? attr.year : ($tw.wiki.getTextReference("$:/state/heatmap-year") || new Date().getFullYear());
   
   function getData() {
     var date = +echarts.number.parseDate(targetYear + '-01-01');
