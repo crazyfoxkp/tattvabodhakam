@@ -1,0 +1,30 @@
+created: 20220207205953956
+modified: 20220720220425282
+tags: $:/tags/ViewTemplate
+title: TiddlyTools/Time/JournalListChanges
+
+<$list filter="[<currentTiddler>tag[Journal]]">
+<$let journaldate={{{ [{!!journal-date}split[]first[8]join[]] }}}
+        titledate={{{ [{!!title}parsedate[YYYY0MM0DD]]        }}}
+      createddate={{{ [{!!created}format:date[YYYY0MM0DD]]    }}}>
+<$set name="thisdate"  value=<<journaldate>> emptyValue=<<titledate>>>
+<$set name="thisdate" filter="[<thisdate>search:title[NaN]]" value=<<createddate>> emptyValue=<<thisdate>>>
+<$set name="thisdate" filter="[<thisdate>match[]]"           value=<<createddate>> emptyValue=<<thisdate>>>
+<$set name="created"  filter="[!is[system]!has[draft.of]]                 :filter[<currentTiddler>get[created]format:date[YYYY0MM0DD]match<thisdate>]">
+<$set name="modified" filter="[!is[system]!has[draft.of]!enlist<created>] :filter[<currentTiddler>get[modified]format:date[YYYY0MM0DD]match<thisdate>]">
+<$list filter="[<created>!match[]]" >
+   Created:
+   <ul style="margin-top:0;margin-bottom:0;">
+      <$list filter="[enlist<created>sort[]]">
+         <li><$link/></li>
+      </$list>
+   </ul>
+</$list>
+<$list filter="[<modified>!match[]]">
+   Modified:
+   <ul style="margin-top:0;margin-bottom:0;">
+      <$list filter="[enlist<modified>!sort[modified]]">
+         <li><$link/></li>
+      </$list>
+   </ul>
+</$list>

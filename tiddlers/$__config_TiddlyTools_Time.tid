@@ -1,0 +1,58 @@
+autosave_export: no
+autosave_hours: 00
+autosave_mins: 30
+autosave_secs: 00
+autosave_tiddlers: 
+calendar_admin_width: 
+calendar_alarms: Red
+calendar_background: LightGray
+calendar_created: RoyalBlue
+calendar_customfilter: 
+calendar_dayformat: ddd, MMM DDth YYYY
+calendar_events: LightGreen
+calendar_foreground: White
+calendar_journals: OliveDrab
+calendar_monthsize: 150%
+calendar_numbers: Black;font-size:1.5em;font-weight:bold;
+calendar_order: 0 1 2 3 4 5 6
+calendar_showalarms: no
+calendar_showchanges: yes
+calendar_showcreated: yes
+calendar_showcustom: no
+calendar_showevents: no
+calendar_showjournals: yes
+calendar_showmodified: yes
+calendar_showsystem: no
+calendar_showtiddlers: yes
+calendar_showtimers: no
+calendar_textsize: 100%
+calendar_timers: Orange
+calendar_today: Gold
+calendar_yearsize: 70%
+clock_background: LightGray
+clock_border: 2px solid gray;
+clock_format: DDD, YYYY-0MM-0DD 0hh:0mm:0ss
+clock_hands: RoyalBlue
+clock_numbers: Black;font-size:1.5em;
+clock_size: 12em
+clock_ticks: Black
+clock_timezone: localtime
+created: 20200723071051066
+creator: केशवकृपा
+modified: 20261103005747751
+modifier: केशवकृपा
+sidebar_analog: yes
+sidebar_analog_size: 100
+sidebar_calendar_size: 100
+sidebar_digital: yes
+sidebar_digital_size: 100
+sidebar_format: DDD, YYYY-0MM-0DD 0hh:0mm
+sidebar_timezone: IST
+tags: 
+timer_format: YYYY-0MM-0DD 0hh:0mm:0ss.0XXX
+title: $:/config/TiddlyTools/Time
+toolbar_calendar_size: 100
+type: text/vnd.tiddlywiki
+world_analog: yes
+world_digital: yes
+world_format: ddd, YYYY-0MM-0DD 0hh:0mm:0ss
