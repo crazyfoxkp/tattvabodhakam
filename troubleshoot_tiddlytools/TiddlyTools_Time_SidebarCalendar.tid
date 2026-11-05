@@ -1,8 +1,8 @@
-caption: Calendar
+caption: Cal
 created: 20200904020839440
 creator: केशवकृपा
 list-after: $:/core/ui/SideBar/Recent
-modified: 20261103005638175
+modified: 20261104163940855
 modifier: केशवकृपा
 tags: $:/tags/SideBar
 title: TiddlyTools/Time/SidebarCalendar
@@ -11,10 +11,18 @@ title: TiddlyTools/Time/SidebarCalendar
 
 \import TiddlyTools/Time/Calendar
 \whitespace trim
-<$vars here="TiddlyTools/Time/SidebarCalendar"> <!-- needed for SideBar -->
+<div style="display: flex; justify-content: center; width: 100%;">
+<$vars here="TiddlyTools/Time/SidebarCalendar">
 <$tiddler tiddler=<<calendar_state>>>
 <$vars thisyear=<<now "YYYY">> thismonth=<<now "MM">>>
 <$vars yyyy={{{ [{!!year}!match[]else<thisyear>] }}} mm={{{ [{!!month}!match[]else<thismonth>] }}}>
 <$vars calendar_size={{{ [<tt_time_config>get[sidebar_calendar_size]] ~[[100]] }}} calendar_popup_pos="belowleft">
 <span style={{{ [[font-size:]addsuffix<calendar_size>addsuffix[%;]] }}}>
 <$macrocall $name="showmonth" yyyy=<<yyyy>> mm=<<mm>> view="month_only" />
+</span>
+</$vars>
+</$vars>
+</$vars>
+</$tiddler>
+</$vars>
+</div>

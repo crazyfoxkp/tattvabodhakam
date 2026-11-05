@@ -1,6 +1,6 @@
 created: 20200723044003911
 creator: केशवकृपा
-modified: 20261103011200765
+modified: 20261104171317006
 modifier: केशवकृपा
 tags: $:/tags/SideBarSegment
 title: TiddlyTools/Time/SidebarClocks
@@ -9,21 +9,21 @@ type: text/vnd.tiddlywiki
 \define tt_time_config() $:/config/TiddlyTools/Time
 
 <$tiddler tiddler="TiddlyTools/Time/SidebarClocks">
-<$vars sidebar_analog={{{       [<tt_time_config>get[sidebar_analog]]       ~[[yes]] }}}
+<$vars sidebar_analog={{{      [<tt_time_config>get[sidebar_analog]]      ~[[yes]] }}}
        sidebar_analog_size={{{  [<tt_time_config>get[sidebar_analog_size]]  ~[[100]] }}}
        sidebar_digital={{{      [<tt_time_config>get[sidebar_digital]]      ~[[yes]] }}}
        sidebar_digital_size={{{ [<tt_time_config>get[sidebar_digital_size]] ~[[100]] }}}
-       format={{{               [<tt_time_config>get[sidebar_format]]       ~[[DD, YYYY-0MM-0DD 0hh:0mm:0ss]] }}}
-       sidebar_offset={{{       [<tt_time_config>get[sidebar_timezone]]     ~[[localtime]] }}}>
-<div class="tt-sidebar-clocks" style="display:inline-block;text-align:center;">
-<$reveal default=<<sidebar_analog>>  type="match" text="yes"> 
-   <div class="tt-sidebar-clocks-analog" style={{{ [[font-size:]addsuffix<sidebar_analog_size>addsuffix[%;]]  }}}>
-      <$macrocall $name="clock" type="analog" offset=<<sidebar_offset>> />
-   </div>
-</$reveal>
+       format={{{               [<tt_time_config>get[sidebar_format]]      ~[[DD, YYYY-0MM-0DD 0hh:0mm:0ss]] }}}
+       sidebar_offset={{{       [<tt_time_config>get[sidebar_timezone]]    ~[[localtime]] }}}>
+<div class="tt-sidebar-clocks" style="display: flex; justify-content: center; width: 100%; text-align: center;">
+<div>
+INDIA
 <$reveal default=<<sidebar_digital>> type="match" text="yes"> 
    <div class="tt-sidebar-clocks-digital" style={{{ [[font-size:]addsuffix<sidebar_digital_size>addsuffix[%;]] }}}>
       <$macrocall $name="clock" type="digital" format=<<format>> offset=<<sidebar_offset>> />
    </div>
 </$reveal>
 </div>
+</div>
+</$vars>
+</$tiddler>

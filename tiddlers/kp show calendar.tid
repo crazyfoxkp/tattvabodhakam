@@ -1,0 +1,30 @@
+created: 20261104175940856
+creator: केशवकृपा
+modified: 20261104180724839
+modifier: केशवकृपा
+tags: 
+title: kp show calendar
+type: text/vnd.tiddlywiki
+
+\define month-calendar(year, month)
+<div style="max-width: 300px; font-family: sans-serif; border: 1px solid #444; padding: 10px; border-radius: 8px; background: #222; color: #ddd; text-align: center;">
+<h3 style="margin-top: 0; margin-bottom: 10px;">$month$ / $year$</h3>
+
+<!-- Day Headers -->
+<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 0.85em; color: #aaa; margin-bottom: 6px; font-weight: bold;">
+  <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+</div>
+
+<!-- Calendar Grid Days -->
+<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;">
+<$list filter="[enlist[1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31]]" variable="day">
+  <div style="background: #2a2a2a; border-radius: 4px; padding: 6px 0; font-size: 0.9em;">
+    <<day>>
+  </div>
+</$list>
+</div>
+
+</div>
+\end
+
+<<month-calendar "2026" "11">>

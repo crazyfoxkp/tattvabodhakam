@@ -16,7 +16,7 @@ title: TiddlyTools/Time/Calendar
 \define calendar_barheight()  0.5em
 \define calendar_yearsize()   font-size:$(yearsize)$;line-height:1em;
 \define calendar_monthsize()  font-size:$(monthsize)$;line-height:1em;
-\define calendar_boxshadow()  border:1px solid;box-shadow:0.3em 0.3em 0.6em rgba(0,0,0,0.5);
+\define calendar_boxshadow()  border:1px solid black;box-shadow:0.1em 0.1em 0.3em rgba(44,51,0, 0.8);
 \define calendar_listhmax()   calc($(calendar_boxsize)$ * 7 + 2px);
 \define calendar_listvmax()   calc($(calendar_boxsize)$ * 6 - 1em);
 \define calendar_listframe()  position:relative;padding:0.5em 0.5em 0.5em 0.5em;margin-top:0.25em;width:$(width)$;border-radius:0.5em;$(calendar_boxshadow)$;
@@ -24,7 +24,7 @@ title: TiddlyTools/Time/Calendar
 \define calendar_listscroll() white-space:nowrap;padding-right:0.25em;overflow:hidden auto;max-height:$(height)$
 \define calendar_listitems()  font-size:calc($(textsize)$ * 0.75);line-height:1.2em;margin-bottom:0.5em;page-break-inside:avoid;
 \define calendar_gridframe()  display:inline-block;white-space:nowrap;$(calendar_boxshadow)$;background:$(background)$;
-\define calendar_gridbox()    position:relative;display:inline-block !important;overflow:hidden;width:$(calendar_boxsize)$;height:$(calendar_boxsize)$;border:1px solid;background:$(foreground)$;
+\define calendar_gridbox()    position:relative;display:inline-block !important;overflow:hidden;width:$(calendar_boxsize)$;height:$(calendar_boxsize)$;border:1px solid olive;background:$(foreground)$;
 \define calendar_numstyle()   position:absolute;display:inline-block;z-index:1;transform:translate(-50%,-50%);top:45%;left:50%;color:$(numbers)$;
 \define calendar_popupstyle() min-width:auto;width:max-content;padding:0.5em;font-size:calc($(textsize)$ * 0.80);line-height:1em;
 \define calendar_colorbar()   position:absolute;bottom:0;left:0;width:calc(100% + 2px);height:$(calendar_barheight)$;border-top:1px solid;
@@ -100,19 +100,17 @@ title: TiddlyTools/Time/Calendar
 <<showheading "$yyyy$" "$mm$" "$view$"  >>
 <$vars   order={{{ [<tt_time_config>get[calendar_order]]                   ~[[0 1 2 3 4 5 6]] }}}
      dayformat={{{ [<tt_time_config>get[calendar_dayformat]]               ~[[ddd, MMM DDth YYYY]] }}}
-       numbers={{{ [<tt_time_config>get[calendar_numbers]]                 ~[[Black;font-size:1.5em;font-weight:bold;]] }}}
-      textsize={{{ [<tt_time_config>get[calendar_textsize]]                ~[[100%]]        }}}
-    background={{{ [<tt_time_config>get[calendar_background]]              ~[[LightGray]]   }}}
-    foreground={{{ [<tt_time_config>get[calendar_foreground]]              ~[[White]]       }}}
-       todaybg={{{ [<tt_time_config>get[calendar_today]!match[Default]]    ~[[Gold]]        }}}
-      timersbg={{{ [<tt_time_config>get[calendar_timers]!match[Default]]   ~[[Orange]]      }}}
-      alarmsbg={{{ [<tt_time_config>get[calendar_alarms]!match[Default]]   ~[[Red]]         }}}
-      eventsbg={{{ [<tt_time_config>get[calendar_events]!match[Default]]   ~[[LightGreen]]  }}}
-    journalsbg={{{ [<tt_time_config>get[calendar_journals]!match[Default]] ~[[OliveDrab]]   }}}
-     createdbg={{{ [<tt_time_config>get[calendar_created]!match[Default]]  ~[[RoyalBlue]]   }}}
-    modifiedbg={{{ [<tt_time_config>get[calendar_modified]!match[Default]] ~[[LightBlue]]   }}}
-    showtimers={{{ [<tt_time_config>get[calendar_showtimers]]              ~[[yes]]         }}}
-    showalarms={{{ [<tt_time_config>get[calendar_showalarms]]              ~[[yes]]         }}}
+   numbers={{{ [<tt_time_config>get[calendar_numbers]] ~[[Silver;font-size:1.5em;font-weight:bold;]] }}}
+   textsize={{{ [<tt_time_config>get[calendar_textsize]] ~[[100%]] }}}
+   background={{{ [<tt_time_config>get[calendar_background]] ~[[Red]] }}}
+   foreground={{{ [<tt_time_config>get[calendar_foreground]] ~[[Blue]] }}}
+   todaybg={{{ [<tt_time_config>get[calendar_today]!match[Default]] ~[[OliveDrab]] }}}
+   timersbg={{{ [<tt_time_config>get[calendar_timers]!match[Default]] ~[[YellowGreen]] }}}
+   alarmsbg={{{ [<tt_time_config>get[calendar_alarms]!match[Default]] ~[[DarkRed]] }}}
+   eventsbg={{{ [<tt_time_config>get[calendar_events]!match[Default]] ~[[DarkOliveGreen]] }}}
+   journalsbg={{{ [<tt_time_config>get[calendar_journals]!match[Default]] ~[[Olive]] }}}
+   createdbg={{{ [<tt_time_config>get[calendar_created]!match[Default]] ~[[DarkSlateBlue]] }}}
+   modifiedbg={{{ [<tt_time_config>get[calendar_modified]!match[Default]] ~[[SlateGray]] }}}          showalarms={{{ [<tt_time_config>get[calendar_showalarms]]              ~[[yes]]         }}}
   showjournals={{{ [<tt_time_config>get[calendar_showjournals]]            ~[[yes]]         }}}
     showevents={{{ [<tt_time_config>get[calendar_showevents]]              ~[[yes]]         }}}
    showcreated={{{ [<tt_time_config>get[calendar_showcreated]]             ~[[yes]]         }}}
@@ -571,7 +569,7 @@ title: TiddlyTools/Time/Calendar
    <$action-setfield $tiddler=<<calendar_state>> month="" year={{{ [<yyyy>subtract[1]pad[4]] }}}/>
 </$button>
 </$vars>
-<$edit-text tag="input" class="calEditYear" tiddler=<<calendar_state>> field="year" default=$default$ placeholder=$placeholder$ />
+<$edit-text class="calEditYear" tiddler=<<calendar_state>> field="year" default=$default$ placeholder=$placeholder$ />
 <$vars yyyy={{{ [{$(calendar_state)$!!year}multiply[1]!match[0]else<thisyear>] }}}>
 <$button class="tc-button tt-button" tooltip={{{ [<yyyy>add[1]pad[4]] }}}> {{$:/core/images/chevron-right}}
    <$action-setfield $tiddler=<<calendar_state>> month="" year={{{ [<yyyy>add[1]pad[4]] }}}/>
@@ -799,13 +797,13 @@ title: TiddlyTools/Time/Calendar
 <$checkbox field="calendar_showcustom"   default="no"  checked="yes" unchecked="no"> include filtered changes </$checkbox><br>
 <$reveal default={{!!calendar_showcustom}} type="match" text="yes">
    <style> .calEditCustom { width:100%; } </style>
-   <$edit-text tag="input" class="calEditCustom" field="calendar_customfilter" default="[prefix[$:/config]]" placeholder="[prefix[$:/config]]"/>
+   <$edit-text class="calEditCustom" field="calendar_customfilter" default="[prefix[$:/config]]" placeholder="[prefix[$:/config]]"/>
 </$reveal>
 \end
 
 \define controls_events()
 <<controls_events_toggleall label:"''Events and Timelines:''" id:"settings">>
-@@display:block;clear:both;margin-left:1em;
+@@display:block;clear:both;margin-left:1em;@@
 <<controls_events_list>>
 \end
 
@@ -815,7 +813,7 @@ title: TiddlyTools/Time/Calendar
 <$set name=allevents filter="[all[tiddlers+shadows]tag[events]] [suffix[.ics]] [all[tiddlers+shadows]tag[timeline]] +[!has[draft.of]sort[caption]] [[TiddlyTools/Time/Events]is[tiddler]]">
 @@float:right;<<controls_colors "all_events_$id$" "calendar_events">>@@
 @@float:right;margin-right:0.5em;<<controls_events_new "$id$">>@@
-@@display:block;margin-right:3em;
+@@display:block;margin-right:3em;@@
 <$checkbox tiddler=<<tt_time_config>> field="calendar_showevents" default="yes" checked="yes" unchecked="no"
      checkactions="""<$action-setfield tags=<<allevents>>/>"""
    uncheckactions="""<$action-setfield tags=""           />""">
@@ -827,7 +825,7 @@ title: TiddlyTools/Time/Calendar
 <$tiddler tiddler=<<tt_time_config>>>
 <$vars defaultcolor={{{ [<tt_time_config>get[calendar_events]] ~[[LightGreen]] }}}>
 <$set name=allevents filter="[all[tiddlers+shadows]tag[events]] [suffix[.ics]] [all[tiddlers+shadows]tag[timeline]] +[!has[draft.of]sort[caption]] [[TiddlyTools/Time/Events]is[tiddler]]">
-@@display:block;max-height:15em;overflow:auto;
+@@display:block;max-height:15em;overflow:auto;@@
 <$list filter=<<allevents>>>
    @@float:right;<<controls_colors "$id$" "eventcolor">>@@
    <<controls_events_list_menu "$id$">>
@@ -1066,8 +1064,9 @@ title: TiddlyTools/Time/Calendar
       <$keyboard key="enter"  actions="""
          <$action-setfield $timestamp='no' $field="$colorfield$" $value={{{ [<popupid_color>get[input]else[Default]] }}} />
          <$action-deletetiddler $tiddler=<<popupid_color>> /> """>
-         <$edit-text tiddler=<<popupid_color>> field="input" default=<<currentcolor>> placeholder="Default"
-            class="calColorEdit tc-popup-handle" focus="yes" focusPopup=<<popupid_color_list>> />
+<$edit-text tiddler=<<popupid_color>> field="input" default=<<currentcolor>> placeholder="Default"
+   class="calColorEdit tc-popup-handle" focus="yes" focusPopup=<<popupid_color_list>>
+   />
          <$reveal type="popup" state=<<popupid_color_list>>>
             <$select tiddler=<<popupid_color>> field="input" size="10" class="calColorList">
                 <option style={{{ [<popupid_color>get[input]match[Default]then[bold]else[normal]]     +[addprefix[font-weight:]] }}}> Default     </option>
@@ -1136,7 +1135,7 @@ AliceBlue AntiqueWhite Aqua Aquamarine Azure Beige Bisque Black BlanchedAlmond B
 
 \define controls_styles_edit(field,default,width:"15em")
 <style> .calEdit_$field$ { width:$width$; } </style>
-<$edit-text tag="input" class="calEdit_$field$" field="$field$" default="$default$" placeholder="$default$"/>
+<$edit-text class="calEdit_$field$" field="$field$" default="$default$" placeholder="$default$"/>
 \end
 
 <<calendar>>
