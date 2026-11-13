@@ -1,23 +1,27 @@
 created: 20260706161606892
 creator: केशवकृपा
-modified: 20260817161141725
+modified: 20261113153049587
 modifier: केशवकृपा
 tags: Contents
 title: तत्वसङ्यानम्‌
 
 श्रीमदानन्दतीर्थभगवत्पादाचार्यविरचितं
 
-!तत्वसङ्खयानम्‌
+तत्वसङ्खयानम्‌
+
 
 <table>
 <$list filter="[tag[TS]sortan[title]]">
 <tr>
-<th style="vertical-align: bottom; font-size:80%; padding:20px";><$link>notes</$link></th><td/>
+<th style="vertical-align: bottom; padding: 20px;">
+  <$link><small>notes<br>{{!!title}}</small>
+  </$link>
+</th>
+<td/>
 <td><$transclude mode="block"/></td>
 </tr>
 </$list>
 </table>
-
 
 स्वतन्त्रमस्बतन्तरं च द्विविधं तत्वमिष्यते ।
 
